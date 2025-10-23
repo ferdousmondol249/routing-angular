@@ -1,0 +1,42 @@
+<p class="section-title">Our Products</p>
+<div class="products-container">
+  <div *ngFor="let product of products" class="product-card">
+    
+    <!-- Product Header -->
+    <div class="product-header">
+      <div class="brand-logo">
+        <img [src]="product.thumbnail" alt="{{product.brand}}">
+      </div>
+      <h2 class="product-title">{{product.title}}</h2>
+      <p class="product-subtitle">{{product.brand}} | {{product.category}}</p>
+    </div>
+
+    <!-- Product Images Slider -->
+    <div class="images-container">
+      <img *ngFor="let url of product.images" [src]="url" alt="product image" class="product-image">
+    </div>
+
+    <!-- Product Description -->
+    <p class="product-description">
+      {{ product.description | slice:0:200 }}{{ product.description.length > 200 ? '...' : '' }}
+    </p>
+
+    <!-- Price & Discount -->
+    <div class="price-block">
+      <span class="product-price">${{product.price}}</span>
+      <span class="product-discount">{{product.discountPercentage}}% Off</span>
+    </div>
+
+    <!-- Rating -->
+    <div class="rating-block">
+      <span class="product-rating">{{product.rating}} ⭐</span>
+      <span class="product-reviews">({{product.reviews?.length || 0}} reviews)</span>
+    </div>
+
+    <!-- Add to Cart -->
+    <div class="button-wrapper">
+      <button class="add-to-cart-button">Add to Cart</button>
+    </div>
+
+  </div>
+</div>
